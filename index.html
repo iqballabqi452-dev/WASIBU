@@ -1,493 +1,434 @@
+
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASIBU | Warung Si Bungsu</title>
+    <meta name="description" content="WASIBU — Tempat nongkrong mahasiswa UNINDRA. Makanan dan minuman favorit dengan harga bersahabat.">
 
-    <title>Warung Si Bungsu | WASIBU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./style.css">
-
 </head>
-
 
 <body>
 
-
-    <!-- =========================
-         POPUP VIDEO PROMO
-    ========================== -->
-
+    <!-- POPUP VIDEO PROMO -->
     <div id="popupPromo" class="popup-promo">
+        <div class="promo-video-box">
+            <button class="tutup-popup" onclick="tutupPromo()">✕</button>
 
-        <div class="promo-box">
+            <p class="eyebrow">SPECIAL PROMOTION</p>
+            <h2>Promo WASIBU!</h2>
 
-            <button type="button" class="tutup-promo" onclick="
-                    document.getElementById('popupPromo').style.display='none';
-                    document.getElementById('videoPromo').pause();
-                ">
-                ×
-            </button>
-
-
-            <h2>
-                🔥 PROMO WASIBU 🔥
-            </h2>
-
-
-            <video id="videoPromo" controls loop>
+            <video id="videoPromo" controls autoplay muted playsinline>
                 <source src="video/promo.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video.
             </video>
 
-
-            <p>
-                Nongkrong hemat, harga bersahabat!
-            </p>
-
-
-            <button type="button" class="lihat-menu" onclick="
-                    document.getElementById('popupPromo').style.display='none';
-                    document.getElementById('videoPromo').pause();
-                ">
-                Lihat Menu
+            <button class="btn-primary" onclick="tutupPromo()">
+                Mulai Jelajahi Menu
             </button>
-
         </div>
-
     </div>
 
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
 
+            <a href="#" class="brand">
+                <span class="brand-icon">W</span>
+                <span class="brand-name">
+                    WASIBU
+                    <small>WARUNG SI BUNGSU</small>
+                </span>
+            </a>
 
-    <!-- =========================
-         HEADER
-    ========================== -->
+            <nav class="main-nav">
+                <a href="#beranda">Beranda</a>
+                <a href="#menu">Menu</a>
+                <a href="#keranjang">Pesanan</a>
+                <a href="#tentang">Tentang</a>
+            </nav>
 
-    <header>
+            <a href="#menu" class="header-button">
+                Lihat Menu <span>↗</span>
+            </a>
 
-        <header style="
-    position: relative;
-    overflow: hidden;
-    padding: 45px 20px;
-    text-align: center;
-    color: white;
-
-    background:
-        radial-gradient(circle at 20% 30%, rgba(255,220,170,0.12), transparent 25%),
-        radial-gradient(circle at 80% 70%, rgba(255,220,170,0.10), transparent 25%),
-        repeating-linear-gradient(
-            0deg,
-            rgba(30,15,7,0.20) 0px,
-            rgba(30,15,7,0.20) 2px,
-            transparent 2px,
-            transparent 18px
-        ),
-        linear-gradient(
-            90deg,
-            #29170c 0%,
-            #4b2917 25%,
-            #63391f 50%,
-            #4b2917 75%,
-            #29170c 100%
-        );
-
-    box-shadow: 0 8px 25px rgba(0,0,0,0.30);
-">
-
-            <!-- Ornamen kiri -->
-            <div style="
-        position:absolute;
-        left:7%;
-        top:50%;
-        transform:translateY(-50%) rotate(-12deg);
-        font-size:100px;
-        opacity:0.08;
-        pointer-events:none;
-    ">
-                ☕
-            </div>
-
-            <!-- Ornamen kanan -->
-            <div style="
-        position:absolute;
-        right:7%;
-        top:50%;
-        transform:translateY(-50%) rotate(12deg);
-        font-size:120px;
-        opacity:0.08;
-        pointer-events:none;
-    ">
-                ☕
-            </div>
-
-            <!-- Isi header -->
-            <div style="position:relative; z-index:2;">
-                <h1 style="
-            margin:0;
-            font-size:42px;
-            text-shadow:0 3px 8px rgba(0,0,0,0.30);
-        ">
-                    ☕ WARUNG SI BUNGSU
-                </h1>
-
-                <p style="
-            margin-top:12px;
-            font-size:17px;
-            opacity:0.92;
-        ">
-                    WASIBU — Tempat nongkrong yang nyaman
-                </p>
-            </div>
-
-        </header>
-
+        </div>
     </header>
 
+    <main>
 
+        <!-- HERO / BERANDA -->
+        <section class="hero" id="beranda">
 
-    <!-- =========================
-         BANNER PROMO
-    ========================== -->
-
-    <section class="promo-banner">
-
-        <div class="promo-text">
-
-            <span class="promo-label">
-                🔥 PROMO SPESIAL HARI INI
-            </span>
-
-
-            <h2>
-                DISKON 10%
-            </h2>
-
-
-            <p>
-                Nikmati semua menu WASIBU
-                dengan harga lebih hemat!
-            </p>
-
-
-            <small>
-                *Diskon otomatis saat checkout
-            </small>
-
-        </div>
-
-
-        <div class="promo-icon">
-            ☕
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         MENU
-    ========================== -->
-
-    <section class="menu">
-
-        <h2>
-            Menu Kami
-        </h2>
-
-
-
-        <!-- =========================
-             PILIH KATEGORI
-        ========================== -->
-
-        <div class="kategori">
-
-            <button type="button" onclick="tampilkanKategori('makanan')">
-                🍜 Makanan
-            </button>
-
-
-            <button type="button" onclick="tampilkanKategori('minuman')">
-                🥤 Minuman
-            </button>
-
-        </div>
-
-
-
-        <!-- =========================
-             PRODUK
-             Card dibuat otomatis oleh JS
-        ========================== -->
-
-        <div class="menu-container">
-
-            <div id="menuMakanan" class="menu-item">
-            </div>
-
-
-            <div id="menuMinuman" class="menu-item">
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         KERANJANG
-    ========================== -->
-
-    <section class="keranjang">
-
-        <h2>
-            🛒 Keranjang
-        </h2>
-
-
-        <div id="daftarKeranjang">
-
-            <p>
-                Belum ada pesanan.
-            </p>
-
-        </div>
-
-
-
-        <!-- RINGKASAN HARGA -->
-
-        <div class="ringkasan-harga">
-
-
-            <div class="baris-harga">
-
-                <span>
-                    Subtotal
-                </span>
-
-                <strong id="subtotal">
-                    Rp0
-                </strong>
-
-            </div>
-
-
-
-            <div class="baris-harga diskon">
-
-                <span>
-                    Diskon 10%
-                </span>
-
-                <strong id="diskon">
-                    -Rp0
-                </strong>
-
-            </div>
-
-
-
-            <div class="garis-total"></div>
-
-
-
-            <div class="baris-harga total-bayar">
-
-                <span>
-                    Total Bayar
-                </span>
-
-                <strong id="total">
-                    Rp0
-                </strong>
-
-            </div>
-
-        </div>
-
-
-
-        <button type="button" onclick="bayar()">
-            Bayar Sekarang
-        </button>
-
-    </section>
-
-
-
-    <!-- =========================
-         POPUP PEMBAYARAN
-    ========================== -->
-
-    <div id="popupPembayaran" class="popup">
-
-        <div class="popup-box">
-
-            <button type="button" class="tutup-pembayaran" onclick="tutupPilihanPembayaran()">
-                ×
-            </button>
-
-
-            <!-- PILIH METODE PEMBAYARAN -->
-
-            <div id="pilihanPembayaran">
-
-                <h2>
-                    Pilih Metode Pembayaran
-                </h2>
-
-                <p>
-                    Silakan pilih metode pembayaran
-                </p>
-
-
-                <button type="button" onclick="pilihPembayaran('Tunai')">
-                    💵 Tunai
-                </button>
-
-
-                <button type="button" onclick="pilihPembayaran('QRIS')">
-                    📱 QRIS
-                </button>
-
-            </div>
-
-
-
-            <!-- PROSES PEMBAYARAN -->
-
-            <div id="prosesPembayaran" style="display: none;">
-
-                <div class="loading-circle"></div>
-
-
-                <h2>
-                    Silakan ke kasir
-                </h2>
-
-
-                <p id="teksProsesPembayaran">
-                    Silakan ke kasir untuk melakukan pembayaran.
-                </p>
-
-            </div>
-
-
-
-            <!-- BERHASIL -->
-
-            <div id="pembayaranBerhasil" style="display: none;">
-
-                <div class="checkmark">
-                    ✓
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span>✦</span> TEMPAT NONGKRONG MAHASISWA
                 </div>
 
-
-                <h2>
-                    Pembayaran Berhasil!
-                </h2>
-
+                <h1>
+                    Cerita Seru,<br>
+                    Dimulai dari<br>
+                    <span>Semangkuk Mie.</span>
+                </h1>
 
                 <p>
-                    Terima kasih sudah membeli
-                    di Warung Si Bungsu ☕
+                    Makanan enak, minuman favorit, dan suasana
+                    santai. Semua ada di Warung Si Bungsu.
                 </p>
 
+                <div class="hero-actions">
+                    <a href="#menu" class="btn-primary">
+                        Jelajahi Menu <span>→</span>
+                    </a>
 
-                <button type="button" onclick="tutupPembayaran()">
-                    Selesai
+                    <a href="#tentang" class="btn-secondary">
+                        Kenalan Yuk
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✳</span>
+                    HARGA BERSAHABAT, RASA TETAP HEBAT.
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-sticker">
+                    <span>GOOD</span>
+                    <strong>FOOD</strong>
+                    <span>GOOD MOOD!</span>
+                </div>
+
+                <div class="hero-image-frame">
+                    <img
+                        src="images/images (8).jpg"
+                        alt="Indomie Goreng WASIBU"
+                    >
+                </div>
+
+                <div class="hero-caption">
+                    <span>OUR FAVORITE</span>
+                    <strong>Indomie Goreng</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee">
+            <div class="marquee-track">
+                <span>GOOD FOOD ✳ GOOD MOOD ✳ NGOPI DULU ✳ WASIBU ✳ </span>
+                <span>GOOD FOOD ✳ GOOD MOOD ✳ NGOPI DULU ✳ WASIBU ✳ </span>
+            </div>
+        </div>
+
+        <!-- PROMO -->
+        <section class="promo-section">
+            <div class="promo-card">
+
+                <div class="promo-text">
+                    <span class="section-label">DEAL OF THE DAY</span>
+                    <h2>Lebih Hemat,<br>Lebih Nikmat!</h2>
+                    <p>
+                        Nikmati potongan harga spesial untuk
+                        setiap pesanan di WASIBU.
+                    </p>
+                    <a href="#menu" class="promo-link">
+                        Pesan Sekarang →
+                    </a>
+                </div>
+
+                <div class="promo-discount">
+                    <span>DISKON</span>
+                    <strong>10<small>%</small></strong>
+                    <span>UNTUK SEMUA PESANAN</span>
+                </div>
+
+                <div class="promo-decoration">✳</div>
+
+            </div>
+        </section>
+
+        <!-- MENU -->
+        <section class="menu-section" id="menu">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FRESH FROM OUR KITCHEN</span>
+                    <h2>Menu <span>Favorit.</span></h2>
+                </div>
+
+                <p>
+                    Pilih menu favoritmu dan nikmati
+                    setiap sajiannya.
+                </p>
+            </div>
+
+            <div class="category-tabs">
+                <button
+                    class="category-button active"
+                    type="button"
+                    onclick="tampilkanKategori('makanan', this)"
+                >
+                    🍜 Makanan
                 </button>
 
+                <button
+                    class="category-button"
+                    type="button"
+                    onclick="tampilkanKategori('minuman', this)"
+                >
+                    ☕ Minuman
+                </button>
+            </div>
+
+            <div id="menuMakanan" class="menu-grid"></div>
+
+            <div
+                id="menuMinuman"
+                class="menu-grid"
+                style="display:none;"
+            ></div>
+
+        </section>
+
+        <!-- KERANJANG -->
+        <section class="cart-section" id="keranjang">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR ORDER</span>
+                    <h2>Keranjang <span>Pesanan.</span></h2>
+                </div>
+
+                <p>
+                    Cek kembali pesananmu sebelum
+                    melanjutkan pembayaran.
+                </p>
+            </div>
+
+            <div class="cart-layout">
+
+                <div class="cart-items-box">
+                    <div class="cart-box-heading">
+                        <h3>Daftar Pesanan</h3>
+                        <span>WASIBU ORDER</span>
+                    </div>
+
+                    <div id="daftarKeranjang">
+                        <p>Belum ada pesanan.</p>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-heading">
+                        <span>✳</span>
+                        <h3>Ringkasan</h3>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">Rp0</strong>
+                    </div>
+
+                    <div class="summary-row discount-row">
+                        <span>Diskon (10%)</span>
+                        <strong id="diskon">-Rp0</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total Bayar</span>
+                        <strong id="total">Rp0</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="checkout-button"
+                        onclick="bayar()"
+                    >
+                        Lanjut Pembayaran <span>→</span>
+                    </button>
+
+                    <p class="cart-note">
+                        ✦ Pastikan pesanan sudah sesuai.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TENTANG -->
+        <section class="about-section" id="tentang">
+
+            <div class="about-decoration">W</div>
+
+            <div class="about-content">
+                <span class="section-label">A LITTLE STORY ABOUT US</span>
+
+                <h2>
+                    Bukan Sekadar<br>
+                    <span>Tempat Makan.</span>
+                </h2>
+
+                <p>
+                    WASIBU atau Warung Si Bungsu hadir sebagai
+                    tempat nongkrong yang nyaman untuk mahasiswa.
+                    Menyediakan makanan dan minuman favorit dengan
+                    harga yang ramah di kantong.
+                </p>
+
+                <div class="about-signature">
+                    <span>MADE WITH ♥</span>
+                    <strong>WASIBU TEAM</strong>
+                </div>
+            </div>
+
+            <div class="about-stamp">
+                <span>EST.</span>
+                <strong>W</strong>
+                <span>WASIBU</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="#" class="brand footer-logo">
+                    <span class="brand-icon">W</span>
+                    <span class="brand-name">
+                        WASIBU
+                        <small>WARUNG SI BUNGSU</small>
+                    </span>
+                </a>
+
+                <p>
+                    Tempat nongkrong mahasiswa UNINDRA.
+                    Makan enak, harga bersahabat!
+                </p>
+            </div>
+
+            <div class="footer-info">
+                <h3>Temukan Kami</h3>
+                <p>📍  Gg. Remaja 2 Blok Remaja 2 No.16, RT.6/RW.3, Gedong, Kec. Ps. Rebo, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13760</p>
+                <p>☎ Hubungi: 085211894007</p>
+                <p>🕒 07.00-18.00</p>
+            </div>
+
+            <div class="footer-info">
+                <h3>Jelajahi</h3>
+                <a href="#beranda">Beranda</a>
+                <a href="#menu">Menu Kami</a>
+                <a href="#keranjang">Pesanan</a>
             </div>
 
         </div>
 
-    </div>
-
-
-
-    <!-- =========================
-         AUDIO PEMBAYARAN
-    ========================== -->
-
-    <audio id="audioSukses">
-
-        <source src="audio/sukses.mp3" type="audio/mpeg">
-
-    </audio>
-
-
-
-    <!-- =========================
-         JAVASCRIPT
-    ========================== -->
-
-    <script src="./script.js"></script>
-
-    <footer style="
-    margin-top: 60px;
-    padding: 35px 20px 25px;
-    text-align: center;
-    background: linear-gradient(135deg, #2d1b11, #5a351f);
-    color: white;
-    border-top: 5px solid #c18a5a;
-    box-shadow: 0 -8px 25px rgba(0,0,0,0.20);
-">
-
-        <h3 style="
-        margin: 0 0 15px;
-        font-size: 23px;
-        color: white;
-    ">
-            ☕ WARUNG SI BUNGSU
-        </h3>
-
-        <p style="
-        margin: 8px 0;
-        color: #eadbc9;
-        font-size: 14px;
-    ">
-            📍 Gg. Remaja 2 Blok Remaja 2
-            No.16, RT.6/RW.3, Gedong, Kec. Ps. Rebo
-            Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13760
-        </p>
-
-        <p style="
-        margin: 8px 0;
-        color: #eadbc9;
-        font-size: 14px;
-    ">
-            📞 085211894007
-        </p>
-
-        <p style="
-        margin: 8px 0;
-        color: #eadbc9;
-        font-size: 14px;
-    ">
-            🕐 Buka setiap hari · 08.00–22.00
-        </p>
-
-        <small style="
-        display: block;
-        margin-top: 20px;
-        padding-top: 15px;
-        border-top: 1px solid rgba(255,255,255,0.2);
-        color: #cdbba8;
-        font-size: 12px;
-    ">
-            © 2026 WASIBU — Tempat Nongkrong Yang Nyaman
-        </small>
+        <div class="footer-bottom">
+            <span>© 2026 WASIBU — WARUNG SI BUNGSU</span>
+            <span>GOOD FOOD, GOOD MOOD. ✳</span>
+        </div>
 
     </footer>
 
-    <script src="./script.js"></script>
-    <script src="./fitur final.js"></script>
+    <!-- POPUP PEMBAYARAN -->
+    <div id="popupPembayaran" class="popup-pembayaran">
+
+        <div class="payment-box">
+
+            <button
+                type="button"
+                class="tutup-popup"
+                onclick="tutupPilihanPembayaran()"
+            >
+                ✕
+            </button>
+
+            <div id="pilihanPembayaran">
+
+                <span class="section-label">WASIBU CHECKOUT</span>
+                <h2>Pilih Pembayaran</h2>
+
+                <p>
+                    Silakan pilih metode pembayaran yang tersedia.
+                </p>
+
+                <button
+                    type="button"
+                    class="payment-option"
+                    onclick="pilihPembayaran('Tunai')"
+                >
+                    <span>💵</span>
+                    <span>
+                        <strong>Bayar Tunai</strong>
+                        <small>Bayar langsung ke kasir</small>
+                    </span>
+                    <b>→</b>
+                </button>
+
+                <button
+                    type="button"
+                    class="payment-option"
+                    onclick="pilihPembayaran('QRIS')"
+                >
+                    <span>📱</span>
+                    <span>
+                        <strong>QRIS</strong>
+                        <small>Pembayaran melalui QRIS</small>
+                    </span>
+                    <b>→</b>
+                </button>
+
+            </div>
+
+            <div id="prosesPembayaran" style="display:none;">
+                <div class="payment-symbol">⌛</div>
+                <h2>Menunggu Pembayaran</h2>
+                <p id="teksProsesPembayaran">
+                    Silakan lakukan pembayaran.
+                </p>
+            </div>
+
+            <div id="pembayaranBerhasil" style="display:none;">
+                <div class="payment-symbol success-symbol">✓</div>
+                <h2>Pesanan Berhasil!</h2>
+                <p>
+                    Terima kasih sudah memesan di WASIBU.
+                </p>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    onclick="tutupPembayaran()"
+                >
+                    Selesai
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AUDIO SUKSES -->
+    <audio id="audioSukses" src="audio/sukses.mp3"></audio>
+
+    <!-- JAVASCRIPT: JANGAN TUKAR URUTANNYA -->
+    <script src="script.js" defer></script>
+    <script src="fitur final.js" defer></script>
 
 </body>
-
 </html>
