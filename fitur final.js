@@ -1,173 +1,214 @@
-// ============================================================
-// FITUR TAMBAHAN WASIBU
-// 1. Jumlah item di keranjang
-// 2. Toast setelah menambah pesanan
-// 3. Struk setelah pembayaran selesai
-// ============================================================
-
 (function () {
+    // =====================================
+    // WASIBU — EXTRA FEATURES
+    // =====================================
 
-    // =============================
-    // CSS FITUR TAMBAHAN
-    // =============================
+    let metodePembayaranTerakhir = "-";
+    let jenisPesananTerakhir = "-";
+    let namaPelangganTerakhir = "-";
+    let snapshotPesanan = [];
+
+    // CSS TAMBAHAN
     const style = document.createElement("style");
-    style.innerHTML = `
+    style.textContent = `
         .jumlah-keranjang {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 28px;
-            height: 28px;
-            padding: 0 8px;
+            min-width: 24px;
+            height: 24px;
             margin-left: 8px;
+            padding: 0 6px;
+            background: #e9b94f;
+            color: #292522;
+            border: 1px solid #292522;
             border-radius: 50px;
-            background: #6b4226;
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-            vertical-align: middle;
-            box-shadow: 0 3px 8px rgba(59, 38, 24, 0.20);
+            font-size: 11px;
+            font-weight: 900;
         }
 
         #toastWASIBU {
             position: fixed;
-            right: 25px;
+            left: 50%;
             bottom: 25px;
-            z-index: 9999;
-            padding: 13px 18px;
-            border-radius: 12px;
-            background: #3b2618;
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 2000;
+            max-width: calc(100% - 30px);
+            padding: 13px 22px;
+            background: #315744;
+            color: #fff9eb;
+            border: 2px solid #292522;
+            box-shadow: 4px 4px 0 #292522;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
             opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            visibility: hidden;
+            transform: translate(-50%, 15px);
+            transition: .25s ease;
         }
 
         #toastWASIBU.show {
             opacity: 1;
-            transform: translateY(0);
+            visibility: visible;
+            transform: translate(-50%, 0);
         }
 
         #strukWASIBU {
             position: fixed;
             inset: 0;
-            z-index: 10000;
-            display: flex;
+            z-index: 2001;
+            display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: rgba(35, 22, 14, 0.72);
-            backdrop-filter: blur(6px);
+            background: rgba(26, 22, 19, .8);
         }
 
-        .struk-box-wasibu {
-            width: min(430px, 92vw);
+        .struk-kertas {
+            position: relative;
+            width: min(390px, 100%);
             max-height: 85vh;
             overflow-y: auto;
-            padding: 28px;
-            border-radius: 20px;
-            background: #fffdf9;
-            color: #3b2618;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
-            border-top: 5px solid #c18a5a;
-            animation: strukMasukWASIBU 0.3s ease;
+            padding: 28px 24px;
+            background: #fff9eb;
+            color: #292522;
+            border: 2px solid #292522;
+            box-shadow: 6px 6px 0 #e9b94f;
+            font-family: 'DM Sans', sans-serif;
         }
 
-        .struk-header-wasibu {
+        .struk-header {
+            padding-bottom: 17px;
+            border-bottom: 2px dashed #cbb997;
             text-align: center;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #cdbba8;
         }
 
-        .struk-header-wasibu h2 {
-            margin: 0 0 6px;
+        .struk-header h2 {
+            color: #8d2938;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
         }
 
-        .struk-header-wasibu p {
-            margin: 0;
-            color: #806b59;
-            font-size: 13px;
+        .struk-header p {
+            margin-top: 4px;
+            font-size: 10px;
+            letter-spacing: 2px;
         }
 
-        .struk-item-wasibu {
-            padding: 12px 0;
-            border-bottom: 1px solid #eee3d7;
-        }
-
-        .struk-item-wasibu strong {
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .struk-detail-wasibu {
-            color: #806b59;
+        .struk-detail {
+            padding: 15px 0;
+            border-bottom: 1px dashed #cbb997;
             font-size: 12px;
-            line-height: 1.5;
         }
 
-        .struk-total-wasibu {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 2px solid #6b4226;
+        .struk-detail p {
+            margin: 5px 0;
         }
 
-        .struk-baris-wasibu {
+        .struk-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 9px 0;
+            font-size: 12px;
+        }
+
+        .struk-catatan {
+            margin-top: 5px;
+            color: #8d2938;
+            font-size: 11px;
+            font-style: italic;
+            white-space: normal;
+        }
+
+        .struk-total {
+            padding-top: 14px;
+            border-top: 2px dashed #cbb997;
+        }
+
+        .struk-total p {
             display: flex;
             justify-content: space-between;
             margin: 7px 0;
-            gap: 20px;
+            font-size: 12px;
         }
 
-        .struk-baris-wasibu.total {
+        .struk-total .grand-total {
+            color: #8d2938;
             font-size: 18px;
-            font-weight: bold;
-            color: #5a351f;
+            font-weight: 900;
         }
 
-        .tutup-struk-wasibu {
-            display: block;
-            width: 100%;
+        .struk-footer {
             margin-top: 20px;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #5a351f, #8a5732);
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .struk-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .struk-actions button {
+            flex: 1;
+            padding: 11px 8px;
+            border: 1px solid #292522;
+            font-size: 11px;
+            font-weight: 800;
             cursor: pointer;
         }
 
-        @keyframes strukMasukWASIBU {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        .struk-cetak {
+            background: #315744;
+            color: white;
         }
 
-        @media (max-width: 600px) {
-            #toastWASIBU {
-                left: 20px;
-                right: 20px;
-                bottom: 20px;
-                text-align: center;
+        .struk-tutup {
+            background: #8d2938;
+            color: white;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+
+            #strukWASIBU,
+            #strukWASIBU * {
+                visibility: visible !important;
+            }
+
+            #strukWASIBU {
+                position: absolute;
+                inset: 0;
+                display: block !important;
+                padding: 0;
+                background: white;
+            }
+
+            .struk-kertas {
+                width: 100%;
+                max-height: none;
+                overflow: visible;
+                border: none;
+                box-shadow: none;
+            }
+
+            .struk-actions {
+                display: none !important;
             }
         }
     `;
 
     document.head.appendChild(style);
 
-    // =============================
-    // TOAST
-    // =============================
+    // =====================================
+    // TOAST NOTIFICATION
+    // =====================================
+
     const toast = document.createElement("div");
     toast.id = "toastWASIBU";
     document.body.appendChild(toast);
@@ -175,339 +216,416 @@
     let toastTimer;
 
     function tampilkanToast(pesan) {
-        toast.innerText = "✓ " + pesan;
+        toast.textContent = pesan;
         toast.classList.add("show");
 
         clearTimeout(toastTimer);
 
-        toastTimer = setTimeout(function () {
+        toastTimer = setTimeout(() => {
             toast.classList.remove("show");
-        }, 1800);
+        }, 2200);
     }
-    // =============================
-    // JUMLAH KERANJANG
-    // =============================
+
+    // =====================================
+    // BADGE KERANJANG
+    // =====================================
+
     function updateJumlahKeranjang() {
-        const judul = document.querySelector(".keranjang h2");
+        const judul = document.querySelector(
+            ".keranjang h2, .cart-box-heading h3"
+        );
 
         if (!judul) return;
 
-        let jumlah = 0;
+        let badge = document.querySelector(".jumlah-keranjang");
 
-        keranjang.forEach(function (item) {
-            jumlah += Number(item.jumlah) || 0;
-        });
-
-        judul.innerHTML =
-            "🛒 Keranjang" +
-            (jumlah > 0
-                ? ' <span class="jumlah-keranjang">' + jumlah + "</span>"
-                : "");
-    }
-
-    // Bungkus fungsi keranjang supaya jumlah otomatis diperbarui.
-    const tampilkanKeranjangAsli = tampilkanKeranjang;
-
-    tampilkanKeranjang = function () {
-        tampilkanKeranjangAsli();
-        updateJumlahKeranjang();
-    };
-
-    // =============================
-    // TOAST SAAT TAMBAH PESANAN
-    // =============================
-    const tambahKeKeranjangAsli = tambahKeKeranjang;
-
-    tambahKeKeranjang = function () {
-        const nama = arguments[0];
-
-        tambahKeKeranjangAsli.apply(this, arguments);
-
-        tampilkanToast(nama + " ditambahkan ke keranjang");
-    };
-
-    // =============================
-    // SIMPAN METODE PEMBAYARAN
-    // =============================
-    let metodePembayaranTerakhir = "Tunai";
-
-    // =============================
-    // PILIHAN DINE IN / TAKE AWAY
-    // =============================
-
-    let jenisPesananTerakhir = "";
-    let namaPelangganTerakhir = "";
-
-    let bayarAsli = bayar;
-
-    let pilihanPembayaranAsliHTML = null;
-
-    bayar = function () {
-
-        // Jalankan fungsi bayar asli
-        bayarAsli();
-
-        const pilihan = document.getElementById("pilihanPembayaran");
-
-        if (!pilihan) return;
-
-        // Simpan tampilan pilihan pembayaran asli
-        if (pilihanPembayaranAsliHTML === null) {
-            pilihanPembayaranAsliHTML = pilihan.innerHTML;
+        if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "jumlah-keranjang";
+            judul.appendChild(badge);
         }
 
-        // Tampilkan pilihan Dine In / Take Away
-        pilihan.innerHTML = `
-        <div style="margin-bottom: 20px;">
-    <h2>Nama Pemesan</h2>
-    <input
-        type="text"
-        id="namaPelangganWASIBU"
-        placeholder="Masukkan nama"
-        style="width: 100%; padding: 10px; box-sizing: border-box; border-radius: 8px; border: 1px solid #ccc;"
-    >
-</div>
-        <div class="pilihan-jenis-pesanan-wasibu">
+        const jumlah = typeof keranjang !== "undefined"
+            ? keranjang.reduce(
+                (total, item) => total + (Number(item.porsi) || 1), 0
+            )
+            : 0;
 
-            <h2>
-                Pilih Jenis Pesanan
-            </h2>
+        badge.textContent = jumlah;
+    }
 
-            <p>
-                Pesanan ini untuk makan di tempat atau dibawa pulang?
-            </p>
+    // =====================================
+    // SIMPAN FUNGSI ASLI
+    // =====================================
 
-            <div class="tombol-jenis-pesanan-wasibu">
+    const tambahKeKeranjangAsli = window.tambahKeKeranjang;
+    const tampilkanKeranjangAsli = window.tampilkanKeranjang;
+    const bayarAsli = window.bayar;
+    const pilihPembayaranAsli = window.pilihPembayaran;
+    const tutupPembayaranAsli = window.tutupPembayaran;
+    const hapusItemAsli = window.hapusItem;
+    const tampilkanKategoriAsli = window.tampilkanKategori;
 
-                <button
-                    type="button"
-                    onclick="pilihJenisPesanan('Dine In')"
-                >
-                    🍽️ Dine In
-                </button>
+    // =====================================
+    // TAMBAH MENU
+    // =====================================
 
-                <button
-                    type="button"
-                    onclick="pilihJenisPesanan('Take Away')"
-                >
-                    🥡 Take Away
-                </button>
+    if (typeof tambahKeKeranjangAsli === "function") {
+        window.tambahKeKeranjang = function (...args) {
+            tambahKeKeranjangAsli.apply(this, args);
 
-            </div>
+            updateJumlahKeranjang();
+            tampilkanToast("✳ Menu berhasil ditambahkan!");
+        };
+    }
 
-        </div>
-    `;
+    // =====================================
+    // UPDATE KERANJANG
+    // =====================================
+
+    if (typeof tampilkanKeranjangAsli === "function") {
+        window.tampilkanKeranjang = function (...args) {
+            tampilkanKeranjangAsli.apply(this, args);
+            updateJumlahKeranjang();
+        };
+    }
+
+    // =====================================
+    // HAPUS MENU
+    // =====================================
+
+    if (typeof hapusItemAsli === "function") {
+        window.hapusItem = function (...args) {
+            hapusItemAsli.apply(this, args);
+
+            updateJumlahKeranjang();
+            tampilkanToast("Menu dihapus dari keranjang.");
+        };
+    }
+
+    // =====================================
+    // KATEGORI MENU
+    // =====================================
+
+    window.tampilkanKategori = function (kategori, tombol) {
+        if (typeof tampilkanKategoriAsli === "function") {
+            tampilkanKategoriAsli(kategori);
+        }
+
+        document.querySelectorAll(".category-button").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        if (tombol) {
+            tombol.classList.add("active");
+        } else {
+            const tombolAktif = document.querySelector(
+                `.category-button[onclick*="'${kategori}'"]`
+            );
+
+            if (tombolAktif) tombolAktif.classList.add("active");
+        }
     };
 
-    const pilihPembayaranAsli = pilihPembayaran;
+    // =====================================
+    // CHECKOUT
+    // =====================================
 
-    // =============================
+    if (typeof bayarAsli === "function") {
+        window.bayar = function (...args) {
+            if (typeof keranjang === "undefined" || keranjang.length === 0) {
+                bayarAsli.apply(this, args);
+                return;
+            }
+
+            bayarAsli.apply(this, args);
+
+            const pilihan = document.getElementById("pilihanPembayaran");
+
+            if (!pilihan) return;
+
+            pilihan.innerHTML = `
+                <span class="section-label">WASIBU CHECKOUT</span>
+                <h2>Detail Pesanan</h2>
+                <p>Isi nama dan pilih jenis pesananmu.</p>
+
+                <input
+                    type="text"
+                    id="namaPelanggan"
+                    placeholder="Masukkan nama pemesan..."
+                    maxlength="40"
+                    style="
+                        width:100%;
+                        padding:13px;
+                        margin:8px 0 17px;
+                        border:1.5px solid #dfceb0;
+                        background:#fff;
+                        font:inherit;
+                        font-size:13px;
+                    "
+                >
+
+                <button type="button" class="payment-option"
+                    onclick="pilihJenisPesanan('Dine In')">
+                    <span>🍽️</span>
+                    <span>
+                        <strong>Dine In</strong>
+                        <small>Makan di tempat</small>
+                    </span>
+                    <b>→</b>
+                </button>
+
+                <button type="button" class="payment-option"
+                    onclick="pilihJenisPesanan('Take Away')">
+                    <span>🥡</span>
+                    <span>
+                        <strong>Take Away</strong>
+                        <small>Dibawa pulang</small>
+                    </span>
+                    <b>→</b>
+                </button>
+            `;
+        };
+    }
+
+    // =====================================
+    // PENGAMAN TEKS
+    // =====================================
+
+    function escapeHTML(teks) {
+        return String(teks).replace(/[&<>"']/g, function (karakter) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[karakter];
+        });
+    }
+
+    // =====================================
     // PILIH JENIS PESANAN
-    // =============================
+    // =====================================
 
     window.pilihJenisPesanan = function (jenis) {
+        const inputNama = document.getElementById("namaPelanggan");
+        const nama = inputNama ? inputNama.value.trim() : "";
 
-        jenisPesananTerakhir = jenis;
-        const inputNama = document.getElementById("namaPelangganWASIBU");
-
-        if (!inputNama || inputNama.value.trim() === "") {
-            alert("Silakan masukkan nama terlebih dahulu.");
+        if (!nama) {
+            tampilkanToast("Masukkan nama pemesan terlebih dahulu!");
+            if (inputNama) inputNama.focus();
             return;
         }
 
-        namaPelangganTerakhir = inputNama.value.trim();
+        namaPelangganTerakhir = nama;
+        jenisPesananTerakhir = jenis;
 
         const pilihan = document.getElementById("pilihanPembayaran");
 
-        if (!pilihan) return;
+        pilihan.innerHTML = `
+            <span class="section-label">WASIBU CHECKOUT</span>
+            <h2>Pilih Pembayaran</h2>
+            <p>Hai, ${escapeHTML(nama)}! Pilih metode pembayaran.</p>
 
-        // Kembalikan pilihan pembayaran
-        pilihan.innerHTML = pilihanPembayaranAsliHTML;
+            <button type="button" class="payment-option"
+                onclick="pilihPembayaran('Tunai')">
+                <span>💵</span>
+                <span>
+                    <strong>Bayar Tunai</strong>
+                    <small>Bayar langsung ke kasir</small>
+                </span>
+                <b>→</b>
+            </button>
 
+            <button type="button" class="payment-option"
+                onclick="pilihPembayaran('QRIS')">
+                <span>📱</span>
+                <span>
+                    <strong>QRIS</strong>
+                    <small>Pembayaran melalui QRIS</small>
+                </span>
+                <b>→</b>
+            </button>
+        `;
+
+        tampilkanToast("Jenis pesanan: " + jenis);
     };
 
-    pilihPembayaran = function (metode) {
-        metodePembayaranTerakhir = metode;
-        pilihPembayaranAsli.apply(this, arguments);
-    };
+    // =====================================
+    // PILIH PEMBAYARAN
+    // =====================================
 
-    // =============================
+    if (typeof pilihPembayaranAsli === "function") {
+        window.pilihPembayaran = function (metode) {
+            metodePembayaranTerakhir = metode;
+            pilihPembayaranAsli.apply(this, arguments);
+        };
+    }
+
+    // =====================================
     // BUAT STRUK
-    // =============================
-    function buatStruk(pesanan, subtotal, diskon, total, metode) {
-        const strukLama = document.getElementById("strukWASIBU");
+    // =====================================
 
-        if (strukLama) {
-            strukLama.remove();
-        }
+    function buatStruk() {
+        const struk = document.getElementById("strukWASIBU");
 
-        const struk = document.createElement("div");
-        struk.id = "strukWASIBU";
+        if (!struk) return;
 
+        let subtotal = 0;
         let daftarItem = "";
 
-        pesanan.forEach(function (item) {
-            const hargaDasar =
-                item.harga * item.jumlah * (item.porsi || 1);
+        snapshotPesanan.forEach(item => {
+            const harga = Number(item.harga) || 0;
+            const porsi = Number(item.porsi) || 1;
+            const totalItem = harga * porsi;
+            const catatan = String(item.catatan || "").trim();
 
-            const hargaTelur =
-                item.bisaExtraTelur && item.extraTelur
-                    ? HARGA_EXTRA_TELUR * item.jumlah
-                    : 0;
-
-            const hargaItem = hargaDasar + hargaTelur;
-
-            let detail = item.jumlah + "x";
-
-            if (item.bisaDouble) {
-                detail += " · Porsi " +
-                    (Number(item.porsi) === 2 ? "Double" : "Normal");
-            }
-
-            if (item.bisaExtraTelur) {
-                detail += " · Extra telur " +
-                    (item.extraTelur ? "Ya" : "Tidak");
-            }
-
-            if (item.punyaSuhu) {
-                detail += " · " + item.suhu;
-            }
-
-            if (item.teh) {
-                detail += " · " + item.rasaTeh;
-            }
-            if (item.catatan && item.catatan.trim() !== "") {
-                detail += " · Catatan: " + item.catatan;
-            }
+            subtotal += totalItem;
 
             daftarItem += `
-                <div class="struk-item-wasibu">
-                    <strong>${item.nama}</strong>
-                    <div class="struk-detail-wasibu">
-                        ${detail}<br>
-                        Rp${hargaItem.toLocaleString("id-ID")}
-                    </div>
+                <div class="struk-item">
+                    <span>
+                        <strong>${escapeHTML(item.nama || item.name || "Menu")}</strong>
+                        × ${porsi}
+
+                        ${catatan ? `
+                            <div class="struk-catatan">
+                                Catatan: ${escapeHTML(catatan)}
+                            </div>
+                        ` : ""}
+                    </span>
+
+                    <strong>Rp${totalItem.toLocaleString("id-ID")}</strong>
                 </div>
             `;
         });
 
-                 struk.innerHTML = `
-                 <div class="struk-box-wasibu">
-                <div class="struk-header-wasibu">
-                    <h2>☕ WASIBU</h2>
-                    <p>Struk Pembelian</p>
+        const diskon = Math.round(subtotal * 0.1);
+        const total = subtotal - diskon;
+
+        struk.innerHTML = `
+            <div class="struk-kertas">
+
+                <div class="struk-header">
+                    <h2>WASIBU</h2>
+                    <p>WARUNG SI BUNGSU</p>
+                    <p>GOOD FOOD, GOOD MOOD.</p>
                 </div>
 
-                ${daftarItem}
+                <div class="struk-detail">
+                    <p><strong>Nama:</strong> ${escapeHTML(namaPelangganTerakhir)}</p>
+                    <p><strong>Jenis:</strong> ${escapeHTML(jenisPesananTerakhir)}</p>
+                    <p><strong>Pembayaran:</strong> ${escapeHTML(metodePembayaranTerakhir)}</p>
+                    <p><strong>Tanggal:</strong> ${new Date().toLocaleString("id-ID")}</p>
+                </div>
 
-                                <div class="struk-total-wasibu">
-                    <div class="struk-baris-wasibu">
+                <div class="struk-detail">
+                    ${daftarItem || "<p>Tidak ada item.</p>"}
+                </div>
+
+                <div class="struk-total">
+                    <p>
                         <span>Subtotal</span>
                         <strong>Rp${subtotal.toLocaleString("id-ID")}</strong>
-                    </div>
+                    </p>
 
-                    <div class="struk-baris-wasibu">
+                    <p>
                         <span>Diskon 10%</span>
                         <strong>-Rp${diskon.toLocaleString("id-ID")}</strong>
-                    </div>
+                    </p>
 
-                    <div class="struk-baris-wasibu total">
+                    <p class="grand-total">
                         <span>Total</span>
                         <strong>Rp${total.toLocaleString("id-ID")}</strong>
-                    </div>
-
-                    <div class="struk-baris-wasibu">
-                         <span>Nama</span>
-                        <strong>${namaPelangganTerakhir}</strong>
-                    </div>
-
-                    <div class="struk-baris-wasibu">
-                        <span>Pembayaran</span>
-                        <strong>${metode}</strong>
-                    </div>
-
-                    <div class="struk-baris-wasibu">
-                    <span>Jenis Pesanan</span>
-                    <strong>${jenisPesananTerakhir}</strong>
-
-                    </div>
+                    </p>
                 </div>
 
-                <button
-                    type="button"
-                    class="tutup-struk-wasibu"
-                    onclick="document.getElementById('strukWASIBU').remove()"
-                >
-                    Tutup Struk
-                </button>
+                ${metodePembayaranTerakhir === "QRIS" ? `
+                    <div class="struk-qris">
+                        <p class="struk-qris-title">SCAN QRIS UNTUK PEMBAYARAN</p>
+                        <img src="images/QRIS_WASIBU.png" alt="QRIS WASIBU">
+                    </div>
+                ` : ""}
+
+                <div class="struk-footer">
+                    <strong>TERIMA KASIH SUDAH MEMESAN!</strong>
+                    <p>Sampai jumpa kembali di WASIBU ✳</p>
+                </div>
+
+                <div class="struk-actions">
+                    <button type="button" class="struk-cetak"
+                        onclick="window.print()">
+                        Cetak Struk
+                    </button>
+
+                    <button type="button" class="struk-tutup"
+                        onclick="tutupStruk()">
+                        Tutup
+                    </button>
+                </div>
+
             </div>
         `;
 
-        document.body.appendChild(struk);
+        struk.style.display = "flex";
     }
 
-    // =============================
-    // STRUK SETELAH PEMBAYARAN
-    // =============================
-    const tutupPembayaranAsli = tutupPembayaran;
+    // =====================================
+    // TUTUP STRUK
+    // =====================================
 
-    tutupPembayaran = function () {
-        if (keranjang.length === 0) {
-            tutupPembayaranAsli.apply(this, arguments);
-            return;
+    window.tutupStruk = function () {
+        const struk = document.getElementById("strukWASIBU");
+
+        if (struk) {
+            struk.style.display = "none";
         }
-
-        const pesanan = JSON.parse(JSON.stringify(keranjang));
-
-        let subtotal = 0;
-
-        pesanan.forEach(function (item) {
-            const hargaDasar =
-                item.harga * item.jumlah * (item.porsi || 1);
-
-            const hargaTelur =
-                item.bisaExtraTelur && item.extraTelur
-                    ? HARGA_EXTRA_TELUR * item.jumlah
-                    : 0;
-
-            subtotal += hargaDasar + hargaTelur;
-        });
-
-        const diskon = Math.round(subtotal * DISKON / 100);
-        const total = subtotal - diskon;
-
-        // Tutup popup dan kosongkan keranjang.
-        tutupPembayaranAsli.apply(this, arguments);
-
-        // Tampilkan struk setelah pembayaran selesai.
-        buatStruk(
-            pesanan,
-            subtotal,
-            diskon,
-            total,
-            metodePembayaranTerakhir
-        );
     };
 
-    // Badge langsung tampil kalau sudah ada isi keranjang.
+    // =====================================
+    // TUTUP PEMBAYARAN
+    // =====================================
+
+    if (typeof tutupPembayaranAsli === "function") {
+        window.tutupPembayaran = function (...args) {
+            snapshotPesanan = typeof keranjang !== "undefined"
+                ? keranjang.map(item => ({ ...item }))
+                : [];
+
+            tutupPembayaranAsli.apply(this, args);
+
+            buatStruk();
+            updateJumlahKeranjang();
+        };
+    }
+
+    // =====================================
+    // INISIALISASI
+    // =====================================
+
+    const strukContainer = document.createElement("div");
+    strukContainer.id = "strukWASIBU";
+    document.body.appendChild(strukContainer);
+
     updateJumlahKeranjang();
-    // =============================
-    // TOAST SAAT HAPUS PESANAN
-    // =============================
 
-    const hapusItemAsli = hapusItem;
+    // =====================================
+    // POPUP VIDEO PROMO SAAT WEBSITE DIBUKA
+    // =====================================
 
-    hapusItem = function (index) {
-        const nama = keranjang[index].nama;
-        const jumlahSebelum = keranjang[index].jumlah;
+    const popupPromo = document.getElementById("popupPromo");
+    const videoPromo = document.getElementById("videoPromo");
 
-        hapusItemAsli.apply(this, arguments);
+    if (popupPromo) {
+        popupPromo.style.display = "flex";
 
-        if (jumlahSebelum > 1) {
-            tampilkanToast("1 " + nama + " dihapus dari keranjang");
-        } else {
-            tampilkanToast(nama + " dihapus dari keranjang");
+        if (videoPromo) {
+            videoPromo.muted = true;
+            videoPromo.play().catch(() => {
+                console.log("Video menunggu interaksi pengguna.");
+            });
         }
-    };
+    }
 
 })();
