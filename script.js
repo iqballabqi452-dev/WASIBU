@@ -128,7 +128,7 @@ function tampilkanMenu() {
     minuman.innerHTML = "";
 
 
-    daftarMenu.makanan.forEach(function(item) {
+    daftarMenu.makanan.forEach(function (item) {
 
         makanan.innerHTML += `
             <div class="card">
@@ -170,7 +170,7 @@ function tampilkanMenu() {
     });
 
 
-    daftarMenu.minuman.forEach(function(item) {
+    daftarMenu.minuman.forEach(function (item) {
 
         minuman.innerHTML += `
             <div class="card">
@@ -257,7 +257,7 @@ function tambahKeKeranjang(
     bisaExtraTelur
 ) {
 
-    let item = keranjang.find(function(produk) {
+    let item = keranjang.find(function (produk) {
 
         return produk.nama === nama;
 
@@ -339,7 +339,7 @@ function tampilkanKeranjang() {
     let subtotal = 0;
 
 
-    keranjang.forEach(function(item, index) {
+    keranjang.forEach(function (item, index) {
 
         let hargaDasar =
             item.harga *
@@ -405,8 +405,8 @@ function tampilkanKeranjang() {
                         <option
                             value="Dingin"
                             ${item.suhu === "Dingin"
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             🧊 Dingin
                         </option>
@@ -414,8 +414,8 @@ function tampilkanKeranjang() {
                         <option
                             value="Panas"
                             ${item.suhu === "Panas"
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             ☕ Panas
                         </option>
@@ -448,8 +448,8 @@ function tampilkanKeranjang() {
                         <option
                             value="Manis"
                             ${item.rasaTeh === "Manis"
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             🍬 Manis
                         </option>
@@ -457,8 +457,8 @@ function tampilkanKeranjang() {
                         <option
                             value="Tawar"
                             ${item.rasaTeh === "Tawar"
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             Tawar
                         </option>
@@ -491,8 +491,8 @@ function tampilkanKeranjang() {
                         <option
                             value="1"
                             ${item.porsi === 1
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             Normal
                         </option>
@@ -500,8 +500,8 @@ function tampilkanKeranjang() {
                         <option
                             value="2"
                             ${item.porsi === 2
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             Double
                         </option>
@@ -534,8 +534,8 @@ function tampilkanKeranjang() {
                         <option
                             value="tidak"
                             ${!item.extraTelur
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             Tidak
                         </option>
@@ -543,8 +543,8 @@ function tampilkanKeranjang() {
                         <option
                             value="ya"
                             ${item.extraTelur
-                                ? "selected"
-                                : ""}
+                    ? "selected"
+                    : ""}
                         >
                             Ya (+Rp3.000)
                         </option>
@@ -868,7 +868,7 @@ function pilihPembayaran(metode) {
 
     // Tunggu 2 detik
 
-    setTimeout(function() {
+    setTimeout(function () {
 
         proses.style.display =
             "none";
@@ -890,7 +890,7 @@ function pilihPembayaran(metode) {
             0;
 
 
-        audio.play().catch(function(error) {
+        audio.play().catch(function (error) {
 
             console.log(
                 "Audio tidak dapat diputar:",
